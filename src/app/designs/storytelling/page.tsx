@@ -11,9 +11,9 @@ const Button = ({ children, variant = "primary", className = "", ...props }: any
   const variants = {
     primary: "bg-coral-500 text-white hover:bg-coral-600",
     ghost: "text-gray-600 hover:bg-gray-100"
-  }
+  } as const
   return (
-    <button className={cn("px-4 py-2 rounded-lg transition-all", variants[variant], className)} {...props}>
+    <button className={cn("px-4 py-2 rounded-lg transition-all", variants[variant as keyof typeof variants], className)} {...props}>
       {children}
     </button>
   )

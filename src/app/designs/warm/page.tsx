@@ -12,9 +12,9 @@ const Button = ({ children, variant = "primary", className = "", ...props }: any
     primary: "bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:from-purple-600 hover:to-pink-600",
     outline: "border-2 border-purple-300 text-purple-600 hover:bg-purple-50",
     ghost: "text-gray-600 hover:bg-gray-100"
-  }
+  } as const
   return (
-    <button className={cn("px-6 py-3 rounded-full font-semibold transition-all", variants[variant], className)} {...props}>
+    <button className={cn("px-6 py-3 rounded-full font-semibold transition-all", variants[variant as keyof typeof variants], className)} {...props}>
       {children}
     </button>
   )

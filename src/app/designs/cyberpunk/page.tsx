@@ -11,9 +11,9 @@ const Button = ({ children, variant = "primary", className = "", ...props }: any
   const variants = {
     primary: "bg-gradient-to-r from-cyan-500 to-purple-500 text-black hover:from-cyan-400 hover:to-purple-400",
     ghost: "text-gray-300 hover:bg-gray-800"
-  }
+  } as const
   return (
-    <button className={cn("px-6 py-3 rounded-lg font-bold transition-all", variants[variant], className)} {...props}>
+    <button className={cn("px-6 py-3 rounded-lg font-bold transition-all", variants[variant as keyof typeof variants], className)} {...props}>
       {children}
     </button>
   )
@@ -233,7 +233,7 @@ export default function CyberpunkDesign() {
             © 2087 넥서스 메디컬 코포레이션. 모든 뉴럴 권리 보호.
           </p>
           <p className="text-cyan-400 text-sm">
-            "사이버네틱 진화를 통한 인류 발전"
+            &ldquo;사이버네틱 진화를 통한 인류 발전&rdquo;
           </p>
         </div>
       </footer>
