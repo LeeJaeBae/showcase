@@ -2,14 +2,23 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Heart, BookOpen, Stethoscope, Flower2, Zap, Sparkles, Play } from "lucide-react";
+import {
+  Heart,
+  BookOpen,
+  Stethoscope,
+  Flower2,
+  Zap,
+  Sparkles,
+  Play,
+  ShipIcon,
+  Globe,
+} from "lucide-react";
 
 const designs = [
   {
     id: "modern-medical",
     title: "모던 의료 웹툰 경험",
-    description:
-      "틸 색상 포인트와 플로팅 네비게이션을 활용한 분할 화면 디자인",
+    description: "틸 색상 포인트와 플로팅 네비게이션을 활용한 분할 화면 디자인",
     icon: Heart,
     gradient: "from-teal-400 to-teal-600",
     features: [
@@ -58,7 +67,8 @@ const designs = [
   {
     id: "premium-hospital",
     title: "프리미엄 병원 웹사이트",
-    description: "고급스러운 다크 테마와 3D 인터랙티브 애니메이션을 활용한 병원 웹사이트",
+    description:
+      "고급스러운 다크 테마와 3D 인터랙티브 애니메이션을 활용한 병원 웹사이트",
     icon: Sparkles,
     gradient: "from-blue-600 via-cyan-500 to-purple-600",
     features: ["3D 애니메이션", "인터랙티브 요소", "프리미엄 디자인"],
@@ -67,11 +77,33 @@ const designs = [
   {
     id: "webtoon-hospital",
     title: "인터랙티브 웹툰 병원",
-    description: "줌, 패닝, 자동재생 기능을 갖춘 웹툰 뷰어가 통합된 병원 웹사이트",
+    description:
+      "줌, 패닝, 자동재생 기능을 갖춘 웹툰 뷰어가 통합된 병원 웹사이트",
     icon: Play,
     gradient: "from-sky-500 to-blue-600",
     features: ["웹툰 뷰어", "줌/패닝 기능", "스토리텔링"],
     route: "/designs/webtoon-hospital",
+  },
+];
+
+const servicesResult = [
+  {
+    id: "ulleung-sketch",
+    title: "울릉스케치",
+    description: "울릉스케치 총괄 제작 - 더비스포크 웹팀",
+    icon: ShipIcon,
+    gradient: "from-sky-500 to-blue-600",
+    features: ["총괄 제작", "더비스포크 웹팀", "주식회사 화성컴퍼니"],
+    route: "https://www.ulleung-sketch.com",
+  },
+  {
+    id: "e-globalzone",
+    title: "영진전문대학교 e-globalzone",
+    description: "e-globalzone 리액트, 프론트엔드 개발",
+    icon: Globe,
+    gradient: "from-sky-500 to-blue-600",
+    features: ["리액트, 프론트엔드 개발"],
+    route: "https://gzone.yju.ac.kr",
   },
 ];
 
@@ -84,10 +116,10 @@ export default function Home() {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-3xl font-bold text-gray-900">
-                병원 웹툰 쇼케이스
+                더비스포크 웹팀 쇼케이스
               </h1>
               <p className="text-gray-600 mt-1">
-                의료 스토리텔링을 위한 7가지 독특한 디자인 컨셉
+                더비스포크 웹팀에서 제작한 쇼케이스 입니다.
               </p>
             </div>
             <div className="flex items-center space-x-2 text-sm text-gray-500">
@@ -106,6 +138,11 @@ export default function Home() {
       </header>
 
       {/* Main Content */}
+      {/* showcase header */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">쇼케이스 소개</h2>
+      </div>
+
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {designs.map((design, index) => {
@@ -189,9 +226,7 @@ export default function Home() {
               </ul>
             </div>
             <div>
-              <h3 className="font-semibold text-gray-900 mb-2">
-                기술 스택
-              </h3>
+              <h3 className="font-semibold text-gray-900 mb-2">기술 스택</h3>
               <ul className="space-y-1 text-sm">
                 <li>• Next.js 14 (App Router)</li>
                 <li>• TypeScript (타입 안전성)</li>
@@ -203,14 +238,80 @@ export default function Home() {
         </motion.div>
       </main>
 
+      {/* services result */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">서비스 결과</h2>
+      </div>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {servicesResult.map((service, index) => {
+            const Icon = service.icon;
+            return (
+              <motion.div
+                key={service.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <Link href={service.route}>
+                  <div className="group relative bg-white rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden cursor-pointer">
+                    {/* Gradient Header */}
+                    <div
+                      className={`h-32 bg-gradient-to-br ${service.gradient} relative`}
+                    >
+                      <div className="absolute inset-0 bg-black opacity-0 group-hover:opacity-10 transition-opacity" />
+                      <Icon className="absolute bottom-4 right-4 w-12 h-12 text-white opacity-50" />
+                    </div>
+
+                    {/* Content */}
+                    <div className="p-6">
+                      <h2 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
+                        {service.title}
+                      </h2>
+                      <p className="text-gray-600 mb-4 text-sm">
+                        {service.description}
+                      </p>
+
+                      {/* Features */}
+                      <div className="space-y-2 mb-4">
+                        {service.features.map((feature) => (
+                          <div
+                            key={feature}
+                            className="flex items-center text-sm text-gray-500"
+                          >
+                            <span className="w-2 h-2 bg-gray-300 rounded-full mr-2" />
+                            {feature}
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* View Button */}
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-medium text-blue-600 group-hover:text-blue-700">
+                          서비스 보기 →
+                        </span>
+                        <span className="text-xs text-gray-400">
+                          서비스 {index + 1}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              </motion.div>
+            );
+          })}
+        </div>
+      </main>
+
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-8 mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-gray-400">
-            병원 웹툰 디자인 쇼케이스 © 2024
+            더비스포크 웹팀 © 2025 all rights reserved
           </p>
           <p className="text-sm text-gray-500 mt-2">
-            의료 스토리텔링 혁신을 위해 제작됨
+            해당 쇼케이스는 더비스포크 웹팀에서 제작한 쇼케이스 입니다. 저작권은
+            더비스포크 웹팀에 있습니다.
           </p>
         </div>
       </footer>
